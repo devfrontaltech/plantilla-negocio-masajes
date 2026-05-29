@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serenity Touch — Masajes & Bienestar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- ===================== IMAGE CONFIGURATION =====================
+       Cambia las rutas de las imágenes aquí. Solo tienes que sustituir
+       el valor de cada propiedad por la ruta de tu imagen local o URL.
+       El tamaño se ajusta automáticamente en cada sección.
+  ================================================================= -->
+  <script>
+    window.IMAGES = {
+      hero:        "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      about:       "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      service1:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      service2:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      service3:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      service4:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      gallery1:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      gallery2:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      gallery3:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      gallery4:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      gallery5:    "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+      testimonial: "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=1600&q=80",
+    };
+  </script>
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #F7F4EF;
+      color: #2C2420;
+      overflow-x: hidden;
+    }
+
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --cream:     #F7F4EF;
+      --warm:      #EDE6DA;
+      --gold:      #B8924A;
+      --gold-lt:   #D4B07A;
+      --brown:     #2C2420;
+      --brown-lt:  #5C4A3A;
+      --text-muted:#8A7060;
+      --white:     #FFFDF9;
+      --radius:    4px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.2rem;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.4rem 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(247, 244, 239, 0.97);
+      padding: 0.9rem 0;
+      box-shadow: 0 1px 24px rgba(44,36,32,0.08);
+      backdrop-filter: blur(8px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      transition: color var(--transition);
+    }
+    #navbar.scrolled .nav-logo { color: var(--brown); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.4rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,253,249,0.85);
+      transition: color var(--transition);
+    }
+    #navbar.scrolled .nav-links a { color: var(--brown-lt); }
+    .nav-links a:hover { color: var(--gold-lt); }
+    #navbar.scrolled .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.6rem;
+      border: 1px solid rgba(255,253,249,0.6);
+      color: var(--white) !important;
+      transition: border-color var(--transition), background var(--transition), color var(--transition) !important;
+    }
+    .nav-cta:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--white) !important;
+    }
+    #navbar.scrolled .nav-cta {
+      border-color: var(--gold);
+      color: var(--gold) !important;
+    }
+    #navbar.scrolled .nav-cta:hover {
+      background: var(--gold);
+      color: var(--white) !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 1.5px;
+      background: var(--white);
+      transition: all var(--transition);
+    }
+    #navbar.scrolled .hamburger span { background: var(--brown); }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--brown);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    #hero-img {
+      position: absolute;
+      inset: 0;
+    }
+    #hero-img img { filter: brightness(0.52); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(44,36,32,0.45) 0%, rgba(44,36,32,0.1) 60%, transparent 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-content .section-label { color: var(--gold-lt); }
+    .hero-content .section-label::before { background: var(--gold-lt); }
+    .hero-content h1 {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 1.4rem;
+    }
+    .hero-content h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero-content p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(255,253,249,0.8);
+      max-width: 440px;
+      line-height: 1.75;
+      margin-bottom: 2.4rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 1rem 2.4rem;
+      background: var(--gold);
+      color: var(--white);
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-primary:hover { background: #9a7a38; transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 1rem 2.4rem;
+      border: 1px solid rgba(255,253,249,0.6);
+      color: var(--white);
+      margin-left: 1rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--gold-lt); background: rgba(184,146,74,0.15); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      color: rgba(255,253,249,0.6);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,253,249,0.4);
+      animation: scrollDown 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      45%  { transform: scaleY(1); transform-origin: top; }
+      55%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ===== ABOUT ===== */
+    #about { padding: 7rem 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-main {
+      width: 100%;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+    }
+    .about-img-deco {
+      position: absolute;
+      bottom: -2rem;
+      right: -2rem;
+      width: 55%;
+      aspect-ratio: 1;
+      border: 8px solid var(--cream);
+      z-index: -1;
+      background: var(--warm);
+    }
+    .about-content h2 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      color: var(--brown);
+      margin-bottom: 1.4rem;
+    }
+    .about-content h2 em { color: var(--gold); font-style: italic; }
+    .about-content p {
+      font-size: 0.97rem;
+      color: var(--brown-lt);
+      line-height: 1.85;
+      margin-bottom: 1.2rem;
+    }
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--warm);
+    }
+    .stat-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-item span {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ===== SERVICES ===== */
+    #services {
+      background: var(--brown);
+      padding: 7rem 0;
+    }
+    #services .section-label { color: var(--gold-lt); }
+    #services .section-label::before { background: var(--gold-lt); }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .services-header h2 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      color: var(--white);
+      max-width: 380px;
+    }
+    .services-header p {
+      font-size: 0.93rem;
+      color: rgba(255,253,249,0.6);
+      max-width: 340px;
+      line-height: 1.8;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5px;
+    }
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .service-card-img {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.7s ease;
+    }
+    .service-card:hover .service-card-img { transform: scale(1.06); }
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,36,32,0.92) 0%, rgba(44,36,32,0.2) 60%, transparent 100%);
+      transition: opacity var(--transition);
+    }
+    .service-card-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.8rem;
+    }
+    .service-card-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .service-card p {
+      font-size: 0.82rem;
+      color: rgba(255,253,249,0.65);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .service-card:hover p {
+      max-height: 80px;
+      opacity: 1;
+    }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold-lt);
+      margin-top: 0.6rem;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery { padding: 7rem 0; }
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .gallery-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--brown);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: 240px 240px;
+      gap: 12px;
+    }
+    .gallery-item { overflow: hidden; }
+    .gallery-item img { transition: transform 0.6s ease; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1; }
+    .gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1; }
+    .gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1; }
+    .gallery-item:nth-child(4) { grid-column: 1 / 5; grid-row: 2; }
+    .gallery-item:nth-child(5) { grid-column: 5 / 13; grid-row: 2; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials {
+      background: var(--warm);
+      padding: 7rem 0;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .testimonials-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      color: var(--brown);
+    }
+    .testimonials-track-wrap { overflow: hidden; }
+    .testimonials-track {
+      display: flex;
+      gap: 1.5rem;
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .testimonial-card {
+      flex: 0 0 calc(33.333% - 1rem);
+      background: var(--white);
+      padding: 2.2rem;
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 1.2rem;
+    }
+    .star {
+      width: 14px;
+      height: 14px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--brown);
+      line-height: 1.75;
+      margin-bottom: 1.6rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--brown);
+    }
+    .testimonial-role {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .testimonial-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--gold);
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--transition);
+    }
+    .testimonial-btn:hover { background: var(--gold); }
+    .testimonial-btn:hover svg path { stroke: var(--white); }
+    .testimonial-btn svg { width: 18px; height: 18px; }
+    .testimonial-btn svg path { stroke: var(--gold); fill: none; stroke-width: 1.5; }
+    .testimonial-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold-lt);
+      opacity: 0.4;
+      transition: opacity var(--transition), width var(--transition);
+    }
+    .dot.active { opacity: 1; width: 18px; border-radius: 3px; }
+
+    /* ===== BOOKING ===== */
+    #booking {
+      padding: 7rem 0;
+      background: var(--cream);
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .booking-content h2 {
+      font-size: clamp(2.4rem, 4vw, 3.4rem);
+      color: var(--brown);
+      margin-bottom: 1.2rem;
+    }
+    .booking-content p {
+      font-size: 0.95rem;
+      color: var(--brown-lt);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+    .contact-info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .contact-info-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--brown-lt);
+    }
+    .contact-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+    .booking-form {
+      background: var(--white);
+      padding: 2.8rem;
+    }
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid #DDD7CE;
+      background: var(--cream);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+      color: var(--brown);
+      outline: none;
+      transition: border-color var(--transition);
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition);
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: #9a7a38; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--brown);
+      padding: 4rem 0 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,253,249,0.1);
+      margin-bottom: 2rem;
+    }
+    .footer-brand .nav-logo {
+      display: block;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(255,253,249,0.5);
+      line-height: 1.8;
+      max-width: 240px;
+    }
+    .footer-col h4 {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      margin-bottom: 0.7rem;
+    }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(255,253,249,0.55);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--gold-lt); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-bottom p {
+      font-size: 0.78rem;
+      color: rgba(255,253,249,0.3);
+    }
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-link {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,253,249,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color var(--transition);
+    }
+    .social-link:hover { border-color: var(--gold); }
+    .social-link svg { width: 15px; height: 15px; stroke: rgba(255,253,249,0.5); fill: none; stroke-width: 1.5; }
+    .social-link:hover svg { stroke: var(--gold); }
+
+    /* ===== REVEAL ANIMATIONS ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(2),
+      .gallery-item:nth-child(3),
+      .gallery-item:nth-child(4),
+      .gallery-item:nth-child(5) {
+        grid-column: auto;
+        grid-row: auto;
+        aspect-ratio: 4/3;
+      }
+      .gallery-item:nth-child(1) { grid-column: 1 / 3; }
+
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .testimonial-card { flex: 0 0 calc(50% - 0.75rem); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid,
+      .booking-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-img-deco { display: none; }
+
+      .services-header { flex-direction: column; align-items: flex-start; }
+
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gallery-item:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+        aspect-ratio: 16/9;
+      }
+
+      .testimonial-card { flex: 0 0 calc(100% - 0px); }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .hero-content h1 { font-size: 2.8rem; }
+      .btn-outline { margin-left: 0; margin-top: 0.8rem; display: block; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .container { width: 94%; }
+      #about, #services, #gallery, #testimonials, #booking { padding: 4.5rem 0; }
+      .about-stats { flex-direction: column; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a href="#" class="nav-logo">Serenity Touch</a>
+      <ul class="nav-links">
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#gallery">Galería</a></li>
+        <li><a href="#testimonials">Opiniones</a></li>
+        <li><a href="#booking" class="nav-cta">Reservar cita</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="#about" class="mobile-link">Sobre mí</a>
+    <a href="#services" class="mobile-link">Servicios</a>
+    <a href="#gallery" class="mobile-link">Galería</a>
+    <a href="#testimonials" class="mobile-link">Opiniones</a>
+    <a href="#booking" class="mobile-link">Reservar cita</a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" aria-label="Portada">
+    <div id="hero-img">
+      <!-- data-img="hero" → se asigna desde window.IMAGES.hero -->
+      <img data-img="hero" alt="Masaje relajante en ambiente sereno" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="section-label">Bienestar &amp; Equilibrio</p>
+      <h1>El arte de<br /><em>sanar con</em><br />las manos</h1>
+      <p>Tratamientos personalizados que combinan técnicas terapéuticas y relajantes para restablecer tu equilibrio interior.</p>
+      <a href="#booking" class="btn-primary">Reservar cita</a>
+      <a href="#services" class="btn-outline">Ver servicios</a>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <!-- data-img="about" → se asigna desde window.IMAGES.about -->
+          <div class="about-img-main">
+            <img data-img="about" alt="Terapeuta profesional" />
+          </div>
+          <div class="about-img-deco" aria-hidden="true"></div>
+        </div>
+        <div class="about-content">
+          <p class="section-label reveal">Mi historia</p>
+          <h2 id="about-title" class="reveal reveal-delay-1">Más de una década dedicada a tu <em>bienestar</em></h2>
+          <p class="reveal reveal-delay-2">Soy Laura Martínez, terapeuta certificada con formación en técnicas orientales y occidentales. Cada sesión es una experiencia única, adaptada a tus necesidades físicas y emocionales.</p>
+          <p class="reveal reveal-delay-2">Mi filosofía es simple: escuchar al cuerpo, respetarlo y ayudarlo a recuperar su equilibrio natural a través del tacto consciente y la presencia plena.</p>
+          <div class="about-stats reveal reveal-delay-3">
+            <div class="stat-item">
+              <strong>12+</strong>
+              <span>Años de experiencia</span>
+            </div>
+            <div class="stat-item">
+              <strong>3k+</strong>
+              <span>Clientes atendidos</span>
+            </div>
+            <div class="stat-item">
+              <strong>8</strong>
+              <span>Técnicas especializadas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES ========== -->
+  <section id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <p class="section-label reveal">Lo que ofrezco</p>
+          <h2 id="services-title" class="reveal reveal-delay-1">Tratamientos<br />a tu medida</h2>
+        </div>
+        <p class="reveal reveal-delay-2">Cada técnica ha sido seleccionada por su eficacia y adaptada para ofrecer resultados visibles desde la primera sesión.</p>
+      </div>
+      <div class="services-grid">
+        <!-- Service cards — data-img se asigna automáticamente -->
+        <article class="service-card reveal">
+          <div class="service-card-img"><img data-img="service1" alt="Masaje sueco" /></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <p class="service-card-number">01</p>
+            <h3>Masaje Sueco</h3>
+            <p>Técnica clásica de relajación profunda que alivia la tensión muscular y mejora la circulación.</p>
+            <p class="service-price">Desde 60 €</p>
+          </div>
+        </article>
+        <article class="service-card reveal reveal-delay-1">
+          <div class="service-card-img"><img data-img="service2" alt="Masaje de tejido profundo" /></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <p class="service-card-number">02</p>
+            <h3>Tejido Profundo</h3>
+            <p>Trabaja las capas musculares más profundas para liberar contracturas crónicas y reducir el dolor.</p>
+            <p class="service-price">Desde 75 €</p>
+          </div>
+        </article>
+        <article class="service-card reveal reveal-delay-2">
+          <div class="service-card-img"><img data-img="service3" alt="Masaje con piedras calientes" /></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <p class="service-card-number">03</p>
+            <h3>Piedras Calientes</h3>
+            <p>El calor de las piedras volcánicas penetra en los tejidos, aportando una relajación incomparable.</p>
+            <p class="service-price">Desde 85 €</p>
+          </div>
+        </article>
+        <article class="service-card reveal reveal-delay-3">
+          <div class="service-card-img"><img data-img="service4" alt="Masaje aromaterápico" /></div>
+          <div class="service-card-overlay"></div>
+          <div class="service-card-content">
+            <p class="service-card-number">04</p>
+            <h3>Aromaterapia</h3>
+            <p>Combinación de masaje y aceites esenciales para equilibrar cuerpo, mente y espíritu.</p>
+            <p class="service-price">Desde 70 €</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="gallery-header">
+        <p class="section-label reveal" style="justify-content:center;">El espacio</p>
+        <h2 id="gallery-title" class="reveal reveal-delay-1">Un refugio<br />para tu bienestar</h2>
+      </div>
+      <div class="gallery-grid reveal">
+        <!-- Cada item lleva data-img para asignación automática -->
+        <div class="gallery-item"><img data-img="gallery1" alt="Sala de masajes" /></div>
+        <div class="gallery-item"><img data-img="gallery2" alt="Detalle de aromaterapia" /></div>
+        <div class="gallery-item"><img data-img="gallery3" alt="Sala de tratamientos" /></div>
+        <div class="gallery-item"><img data-img="gallery4" alt="Ambiente de relajación" /></div>
+        <div class="gallery-item"><img data-img="gallery5" alt="Vista del espacio" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS ========== -->
+  <section id="testimonials" aria-labelledby="testimonials-title">
+    <div class="container">
+      <div class="testimonials-header">
+        <p class="section-label reveal" style="justify-content:center;">Lo que dicen</p>
+        <h2 id="testimonials-title" class="reveal reveal-delay-1">Opiniones de<br />mis clientes</h2>
+      </div>
+      <div class="testimonials-track-wrap">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+            <p class="testimonial-text">"Llevaba meses con una contractura terrible en el cuello. Tras dos sesiones con Laura el alivio fue total. Sus manos son verdaderamente mágicas."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img data-img="testimonial" alt="Avatar cliente" /></div>
+              <div>
+                <p class="testimonial-name">Ana García</p>
+                <p class="testimonial-role">Diseñadora gráfica</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+            <p class="testimonial-text">"El masaje con piedras calientes fue una experiencia transformadora. El ambiente, los aromas… todo está cuidado al milímetro. Volvería mil veces."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img data-img="testimonial" alt="Avatar cliente" /></div>
+              <div>
+                <p class="testimonial-name">Marta López</p>
+                <p class="testimonial-role">Empresaria</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+            <p class="testimonial-text">"Soy deportista y necesito recuperación muscular constante. Laura adapta cada sesión perfectamente a mis necesidades. Imprescindible para mi rendimiento."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img data-img="testimonial" alt="Avatar cliente" /></div>
+              <div>
+                <p class="testimonial-name">Carlos Rodríguez</p>
+                <p class="testimonial-role">Triatleta amateur</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+            <p class="testimonial-text">"La aromaterapia cambió mi relación con el estrés. Salgo de cada sesión con una sensación de calma que me dura días. Profesionalidad y calidez al máximo."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar"><img data-img="testimonial" alt="Avatar cliente" /></div>
+              <div>
+                <p class="testimonial-name">Isabel Torres</p>
+                <p class="testimonial-role">Médica de familia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-controls" aria-label="Controles del carrusel">
+        <button class="testimonial-btn" id="prevTestimonial" aria-label="Anterior">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="testimonial-dots" id="testimonialDots"></div>
+        <button class="testimonial-btn" id="nextTestimonial" aria-label="Siguiente">
+          <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BOOKING ========== -->
+  <section id="booking" aria-labelledby="booking-title">
+    <div class="container">
+      <div class="booking-grid">
+        <div class="booking-content reveal">
+          <p class="section-label">Reserva</p>
+          <h2 id="booking-title">Comienza tu<br />experiencia <em>hoy</em></h2>
+          <p>Reserva tu sesión en menos de 2 minutos. Te confirmaré la cita por email o teléfono en menos de 24 horas.</p>
+          <ul class="contact-info-list">
+            <li>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 11.37a19.79 19.79 0 01-3.07-8.67A2 2 0 012.31 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              +34 612 345 678
+            </li>
+            <li>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              hola@serenitytouch.es
+            </li>
+            <li>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              Calle Balmes 124, Barcelona
+            </li>
+            <li>
+              <div class="contact-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              Lun–Sáb · 9:00 – 20:00
+            </li>
+          </ul>
+        </div>
+
+        <div class="booking-form reveal reveal-delay-1">
+          <div id="formContainer">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+34 6XX XXX XXX" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona un tratamiento</option>
+                <option>Masaje Sueco — 60 €</option>
+                <option>Tejido Profundo — 75 €</option>
+                <option>Piedras Calientes — 85 €</option>
+                <option>Aromaterapia — 70 €</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fecha">Fecha preferida</label>
+                <input type="date" id="fecha" name="fecha" />
+              </div>
+              <div class="form-group">
+                <label for="hora">Hora preferida</label>
+                <select id="hora" name="hora">
+                  <option value="">Selecciona horario</option>
+                  <option>09:00</option><option>10:00</option>
+                  <option>11:00</option><option>12:00</option>
+                  <option>16:00</option><option>17:00</option>
+                  <option>18:00</option><option>19:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" placeholder="¿Tienes alguna lesión o petición especial?"></textarea>
+            </div>
+            <button type="button" class="form-submit" id="formSubmit">Solicitar cita</button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#B8924A" stroke-width="1.2" style="margin:0 auto 1rem"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <p>¡Solicitud recibida!</p>
+            <p style="font-family:Jost,sans-serif;font-size:0.85rem;color:#8A7060;margin-top:0.5rem">Te contactaré en menos de 24 horas para confirmar tu cita.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="nav-logo">Serenity Touch</span>
+          <p>Masajes y terapias de bienestar en el corazón de Barcelona. Tu espacio para desconectar y reconectar contigo mismo.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#services">Masaje Sueco</a></li>
+            <li><a href="#services">Tejido Profundo</a></li>
+            <li><a href="#services">Piedras Calientes</a></li>
+            <li><a href="#services">Aromaterapia</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="#about">Sobre mí</a></li>
+            <li><a href="#gallery">El espacio</a></li>
+            <li><a href="#testimonials">Opiniones</a></li>
+            <li><a href="#booking">Reservar</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="tel:+34612345678">+34 612 345 678</a></li>
+            <li><a href="mailto:hola@serenitytouch.es">hola@serenitytouch.es</a></li>
+            <li><a href="#booking">Calle Balmes 124</a></li>
+            <li><a href="#booking">Barcelona, España</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Serenity Touch — Todos los derechos reservados</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    /* ---- Asignar imágenes desde window.IMAGES ---- */
+    document.querySelectorAll('[data-img]').forEach(function(img) {
+      var key = img.getAttribute('data-img');
+      if (window.IMAGES && window.IMAGES[key]) {
+        img.src = window.IMAGES[key];
+      }
+    });
+
+    /* ---- Navbar scroll ---- */
+    var navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    /* ---- Hamburger / mobile menu ---- */
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', function() {
+      var isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    document.querySelectorAll('.mobile-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ---- Reveal on scroll ---- */
+    var reveals = document.querySelectorAll('.reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function(el) { observer.observe(el); });
+
+    /* ---- Testimonials carousel ---- */
+    (function() {
+      var track = document.getElementById('testimonialsTrack');
+      var cards = track.querySelectorAll('.testimonial-card');
+      var dotsContainer = document.getElementById('testimonialDots');
+      var current = 0;
+      var perView = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+      var total = Math.ceil(cards.length / perView);
+
+      function updatePerView() {
+        perView = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+        total = Math.ceil(cards.length / perView);
+        if (current >= total) current = total - 1;
+        buildDots();
+        goTo(current);
+      }
+
+      function buildDots() {
+        dotsContainer.innerHTML = '';
+        for (var i = 0; i < total; i++) {
+          var dot = document.createElement('div');
+          dot.className = 'dot' + (i === current ? ' active' : '');
+          (function(idx) {
+            dot.addEventListener('click', function() { goTo(idx); });
+          })(i);
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function goTo(idx) {
+        current = (idx + total) % total;
+        var cardWidth = cards[0].offsetWidth + 24; // gap 1.5rem ≈ 24px
+        track.style.transform = 'translateX(-' + (current * perView * cardWidth) + 'px)';
+        dotsContainer.querySelectorAll('.dot').forEach(function(d, i) {
+          d.classList.toggle('active', i === current);
+        });
+      }
+
+      document.getElementById('prevTestimonial').addEventListener('click', function() { goTo(current - 1); });
+      document.getElementById('nextTestimonial').addEventListener('click', function() { goTo(current + 1); });
+      window.addEventListener('resize', updatePerView, { passive: true });
+
+      buildDots();
+      goTo(0);
+    })();
+
+    /* ---- Form submit ---- */
+    document.getElementById('formSubmit').addEventListener('click', function() {
+      var nombre = document.getElementById('nombre').value.trim();
+      var email  = document.getElementById('email').value.trim();
+      var servicio = document.getElementById('servicio').value;
+      if (!nombre || !email || !servicio) {
+        alert('Por favor, completa los campos obligatorios: nombre, email y servicio.');
+        return;
+      }
+      document.getElementById('formContainer').style.display = 'none';
+      var success = document.getElementById('formSuccess');
+      success.style.display = 'flex';
+      success.style.flexDirection = 'column';
+      success.style.alignItems = 'center';
+    });
+
+    /* ---- Set min date for date picker ---- */
+    var today = new Date().toISOString().split('T')[0];
+    var fechaInput = document.getElementById('fecha');
+    if (fechaInput) fechaInput.min = today;
+  </script>
+
+</body>
+</html>
